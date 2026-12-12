@@ -10,3 +10,7 @@ add_executable(cube2asm
 	"src/main.cpp"
 	"src/sound.cpp"
 )
+
+if(NOT MSVC)
+	target_link_libraries(cube2asm PRIVATE m)
+endif()

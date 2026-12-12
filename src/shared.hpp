@@ -18,6 +18,7 @@
 #define CUBE2ASM_SHARED_HPP
 
 #include <algorithm>
+#include <cmath>
 #include <fstream>
 #include <iostream>
 #include <memory>

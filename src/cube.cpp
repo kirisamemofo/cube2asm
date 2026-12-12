@@ -629,6 +629,9 @@ namespace Cube2Asm
 			case ChannelType::Noise:
 				channel_string = "noise";
 				break;
+
+			case ChannelType::Invalid:
+				throw std::runtime_error("Invalid channel type detected while getting channel string.");
 		}
 
 		for (int i = 0; i < sizeof(commands) / sizeof(CommandInfo); i++) {
@@ -649,6 +652,9 @@ namespace Cube2Asm
 				case ChannelType::Noise:
 					can_check = commands[i].noise;
 					break;
+
+				case ChannelType::Invalid:
+					throw std::runtime_error("Invalid channel type detected while parsing command type.");
 			}
 
 			if (can_check != CommandAllow::No) {
@@ -732,6 +738,9 @@ namespace Cube2Asm
 			case SoundType::Sfx2:
 				convert += !legacy ? "CUBE_SOUND_SFX_2" : "ctSFX2";
 				break;
+
+			case SoundType::Invalid:
+				throw std::runtime_error("Invalid sound type detected while converting header type.");
 		}
 		return convert;
 	}
@@ -754,6 +763,9 @@ namespace Cube2Asm
 
 			case DriverType::ShiningForce2:
 				return GetTabbedCommandName(!legacy ? "cubeMusicUseFm6" : "cUseFM6", legacy) + std::to_string(param);
+
+			case DriverType::Invalid:
+				throw std::runtime_error("Invalid driver type detected while converting header parameter.");
 		}
 
 		throw std::runtime_error("Failed to convert header parameter.");
@@ -842,6 +854,9 @@ namespace Cube2Asm
 					return noise_labels[note][!legacy ? 0 : 1];
 				}
 				return note_labels[note % 12][!legacy ? 0 : 1] + std::to_string(note / 12);
+
+			case ChannelType::Invalid:
+				throw std::runtime_error("Invalid channel type detected while converting note.");
 		}
 		return std::to_string(note);
 	}
