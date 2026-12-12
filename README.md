@@ -1,5 +1,5 @@
 # cube2asm
-[![Build Status](https://github.com/devon-artmeier/cube2asm/actions/workflows/cmake-multi-platform.yml/badge.svg)](https://github.com/devon-artmeier/cube2asm/actions/workflows/cmake-multi-platform.yml)
+[![Build Status](https://github.com/kirisamemofo/cube2asm/actions/workflows/cmake-multi-platform.yml/badge.svg)](https://github.com/kirisamemofo/cube2asm/actions/workflows/cmake-multi-platform.yml)
 
 This is a converter for data for the Cube sound driver, including macro files (only ASM68K and AS Macro Assembler are supported at this moment). The Mean Bean Machine and Shining Force II variants of the driver are supported. The macro files can be configured to set the driver type and whether to use legacy names (used during prototyping and Mean Bean Machine researching).
 
